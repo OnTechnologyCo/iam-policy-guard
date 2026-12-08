@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IAM Policy Guard — AWS IAM Least-Privilege &amp; Escalation Auditor</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="container">
+      <div class="badge">Zero-Upload Client-Side Auditor · AWS IAM JSON</div>
+      <h1>IAM Policy Guard</h1>
+      <p class="subtitle">
+        Audit AWS IAM Identity, Resource, S3/KMS, and Trust JSON policies for wildcard actions,
+        privilege escalation chains (iam:PassRole), public principals, NotAction bypasses, and missing Condition guardrails.
+      </p>
+      <div class="actions">
+        <button id="loadVulnerableBtn" type="button" class="btn btn-secondary">Load Vulnerable Policy</button>
+        <button id="loadHardenedBtn" type="button" class="btn btn-primary">Load Hardened IAM Policy</button>
+        <label class="btn btn-outline" for="fileInput">Open Local .json</label>
+        <input id="fileInput" type="file" accept=".json,application/json" hidden />
+        <button id="auditBtn" type="button" class="btn btn-accent">Run Audit</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container grid">
+    <section class="panel">
+      <div class="panel-header">
+        <h2>AWS IAM Policy JSON</h2>
+        <span id="metaLine" class="meta-line">Ready</span>
+      </div>
+      <textarea id="policyInput" spellcheck="false" aria-label="AWS IAM Policy JSON"></textarea>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <h2>Audit Report</h2>
+        <span id="scoreSummary" class="score-pill">0/100 (OVER_PRIVILEGED) · 0 finding(s)</span>
+      </div>
+      <div id="parseError" class="error-banner" hidden></div>
+      <div id="findingsList" class="findings-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <span>100% browser-local execution — your IAM policies never leave your machine.</span>
+    <a href="https://github.com/OnTechnologyCo/iam-policy-guard" target="_blank" rel="noopener noreferrer">GitHub &amp; Python CLI</a>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

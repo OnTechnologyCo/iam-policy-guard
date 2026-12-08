@@ -1,0 +1,20 @@
+{
+  "Version": "2008-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": [
+        "s3:*",
+        "iam:PassRole",
+        "secretsmanager:GetSecretValue"
+      ],
+      "Resource": "*"
+    },
+    {
+      "Effect": "Allow",
+      "NotAction": "iam:DeleteAccountAlias",
+      "NotResource": "arn:aws:s3:::audit-logs-immutable/*"
+    }
+  ]
+}
